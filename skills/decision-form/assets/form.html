@@ -96,6 +96,8 @@ const save = () => { state._cur = cur; try { localStorage.setItem(KEY, JSON.stri
 const slot = id => "q:" + id;
 const ans = id => (state[slot(id)] ||= { pick: null, items: null, note: "" });
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+// 背景裡的網址做成可點連結（手機驗收用）；在 esc 之後做，網址裡不會有 < > "
+const linkify = s => s.replace(/https?:\/\/[^\s<"\u0080-\uffff]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
 
 document.title = DATA.title;
 document.getElementById("h1").textContent = "🗳️ " + DATA.title;
@@ -137,7 +139,7 @@ function render() {
   const q = QS[cur], a = ans(q.id);
   let h = `<div class="card"><span class="tag">第 ${cur + 1} / ${QS.length} 題${q.ref ? "・" + esc(q.ref) : ""}</span>`;
   if (q.pic) h += `<div class="pic">${esc(q.pic)}${q.cap ? `<small>${esc(q.cap)}</small>` : ""}</div>`;
-  h += `<h2>${esc(q.title)}</h2><ul class="ctx">${(q.ctx || []).map(c => `<li>${esc(c)}</li>`).join("")}</ul>`;
+  h += `<h2>${esc(q.title)}</h2><ul class="ctx">${(q.ctx || []).map(c => `<li>${linkify(esc(c))}</li>`).join("")}</ul>`;
   if (q.options) h += q.options.map(o => optHtml(o, a, false)).join("");
   if (q.multi) {
     // 預設全不勾，沒動過算跳過：只是滑過去不能等於全部核准。
