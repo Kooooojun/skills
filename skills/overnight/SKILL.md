@@ -52,7 +52,7 @@ overnight 只做頭尾：睡前問一次、早上問一次；中間有 `pstack:p
 5. 每個非顯而易見的決定 append 一列到 <OUT>/decisions.tsv，統一採用 show-me-your-work 的 6 欄契約（表頭固定 `ts\tphase\tdecision\twhy\tevidence\tresult`，append-only，不刪改舊列；還原方式寫進 `why` 或 `result`，不另加第 7 欄；單行儲存格，`evidence` 填指標而非散文，開頭為 `=`/`+`/`-`/`@` 時以單引號 `'` 跳脫）。`/clear` 或換新對話接手續跑時，先補一列 `phase=start`（`decision` 寫接續前的 `ts` 範圍，`evidence` 寫本次對話／agent 識別）。
 6. 每做完一個單位，更新 <OUT>/handoff.json 的 items 與狀態。
 7. 每次醒來（含排程或 loop 的喚醒）先看時間。過了截止或提早做完：不開新工作，把手上那步做完或退回，回到 overnight 第 5 節收尾。
-8. 等 CI、worker 或長指令時，丟到背景等它結束的通知（例如背景跑 `gh pr checks <PR> --watch`），等的時候做別件；不要在前景一次一次重查。宿主沒有背景執行就把重查間隔拉長。
+8. 等 CI、worker 或長指令時，丟到背景等它結束的通知（例如背景每 5 分鐘跑一次 `gh pr checks <PR>`；不用 `--watch`，它預設 10 秒查一次，會吃光共用的 API 額度），等的時候做別件；不要在前景一次一次重查。宿主沒有背景執行就把重查間隔拉長。
 
 什麼算關鍵決策：<第 4 節 1–7 條和判準，一字不改>
 merge／部署前的 review 關卡：<第 4.5 節，一字不改>
